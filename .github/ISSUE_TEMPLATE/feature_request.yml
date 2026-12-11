@@ -1,0 +1,10 @@
+name: Verbesserung vorschlagen
+description: Eine Idee zur Verbesserung der inoffiziellen Vorlage
+body:
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Vorschlag
+      description: Was soll verbessert werden und warum? Keine personenbezogenen oder vertraulichen Angaben.
+    validations:
+      required: true

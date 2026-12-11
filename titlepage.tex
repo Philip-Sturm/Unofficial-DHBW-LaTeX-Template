@@ -1,0 +1,75 @@
+% !TEX root = master.tex
+
+\begin{titlepage}
+\setlength{\parindent}{0pt}
+
+% Firmenlogo links und DHBW-Logo rechts
+\vspace*{-2cm}
+
+\noindent
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
+    \IfFileExists{\imagedir/company-logo.png}{\includegraphics[height=1.2cm,width=5cm,keepaspectratio]{\imagedir/company-logo.png}}{\rule{0pt}{1.2cm}} &
+    \IfFileExists{\imagedir/university-logo.png}{\includegraphics[height=1.6cm,width=5cm,keepaspectratio]{\imagedir/university-logo.png}}{\rule{0pt}{1.6cm}}
+\end{tabular*}
+
+\vspace{2.5cm}
+
+\begin{center}
+
+    % Titel der Arbeit
+    {\textsf{\textbf{\Large{\DerTitelDerArbeit}}}}
+
+    \vspace{1.5cm}
+
+    % Art der Arbeit
+    {\textsf{\textbf{\large \DieArtDerArbeit}}}
+
+    \vspace{1.5cm}
+
+    % Studiengang
+    {\textsf{\large
+    des Studiengangs \DerStudiengang\\[2mm]
+    -- Studienrichtung \DieStudienrichtung{} --\\[2mm]
+    an der \DieHochschule{} \DerHochschulstandort
+    }}
+
+    \vspace{1.5cm}
+
+    {\textsf{\large von}}
+
+    \vspace{0.7cm}
+
+    {\textsf{\textbf{\large \DerAutorDerArbeit}}}
+
+    \vfill
+
+    % Angaben orientiert an der bisherigen Vorlage und
+    % der formalen Angaben der DHBW-Leitlinien
+    \begin{minipage}{0.9\textwidth}
+        \begin{tabbing}
+            Abteilung/Ausbildungsfirma: \hspace{1.0cm}\=\kill
+
+            Bearbeitungszeitraum:
+            \> \DerBearbeitungszeitraum \\[3mm]
+
+            Abgabedatum:
+            \> \DasAbgabedatum \\[3mm]
+
+            Matrikelnummer, Kurs:
+            \> \DieMatrikelnummer, \DieKursbezeichnung \\[3mm]
+
+            Abteilung/Ausbildungsfirma:
+            \> \DerNameDerAbteilung, \DerNameDerFirma \\[3mm]
+
+            Betreuer der Ausbildungsfirma:
+            \> \DerFirmenBetreuer \\[8mm]
+
+            Unterschrift Betreuer:
+            \> \rule{7cm}{0.4pt}
+
+        \end{tabbing}
+    \end{minipage}
+
+\end{center}
+
+\end{titlepage}
