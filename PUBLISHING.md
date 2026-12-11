@@ -12,8 +12,10 @@ Dieses Repository ist die separate, aus der bereinigten Vorlage erzeugte Veröff
 
 ## Vor Veröffentlichung prüfen
 
-- [ ] Neutralen Build aus frischem Checkout und die Beispiel-PDF prüfen.
-- [ ] Git-Historie, Branches, Tags, Releases und Dateiinhalte abschließend auf personenbezogene Daten, vertrauliche Inhalte und Logos prüfen.
+- [x] Neutralen Build der geprüften Quelldateien und Beispiel-PDF technisch geprüft (siehe [QA.md](QA.md)).
+- [ ] Gemeinsame visuelle Freigabe und optionaler Test auf Windows/MiKTeX.
+- [x] Saubere Veröffentlichungskopie, Platzhalter und logo-freier Dateistand geprüft.
+- [ ] Tags und Repository-Einstellungen vor Public in der GitHub-Oberfläche kontrollieren.
 - [ ] Repository als Template markieren und Beschreibung kontrollieren.
 - [ ] Nach gemeinsamer Freigabe: Settings → General → Danger Zone → Change repository visibility → Public.
 - [ ] Release `v1.0.0` erstellen. Neutrale Beispiel-PDF als Release-Anhang beifügen (optional).
