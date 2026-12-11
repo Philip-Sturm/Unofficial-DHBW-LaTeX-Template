@@ -1,3 +1,6 @@
+% SPDX-License-Identifier: Apache-2.0
+% Inoffizielle Bearbeitung / Anpassung durch Philip Sturm, 2026.
+% Herkunft und Urheberhinweise: siehe NOTICE; Lizenz: siehe LICENSE.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   Autoren:
 %   Prof. Dr. Bernhard Drabant
@@ -86,6 +89,7 @@
 \usepackage{tabularx}
 \usepackage{siunitx}
 \usepackage{amsmath}
+\usepackage{amssymb} % Für mathematische Symbole, z. B. \mathbb
 
 % Definitionen und Commands
 \newcommand{\indextype}{numeric}
@@ -214,8 +218,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % ZEILENABSTAND HAUPTTEXT
 %
-% Die DHBW-Leitlinien sehen einen Zeilenabstand von
-% 1,2 bis 1,5 vor. Für diese Arbeit wird 1,2 verwendet.
+% Voreinstellung: 1,2. Bei Bedarf an die geltenden Vorgaben anpassen.
 %
 \setstretch{1.2}
 
@@ -271,8 +274,7 @@
 %
 % @stud: ki_dokumentation.tex bearbeiten
 %
-% Die KI-Dokumentation wird gemäß der empfohlenen Dokumentstruktur
-% nach dem Quellenverzeichnis aufgeführt.
+% Die Position und Form der KI-Dokumentation an die geltenden Vorgaben anpassen.
 %
 \ifKIDokumentation\input{ki_dokumentation}\fi
 \cleardoublepage
