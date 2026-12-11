@@ -1,10 +1,11 @@
 <h1 align="center">Inoffizielle DHBW-LaTeX-Vorlage</h1>
 <p align="center"><strong>Eine studentisch gepflegte, modulare Vorlage für wissenschaftliche Arbeiten an der DHBW</strong></p>
 <p align="center">Praxisberichte · Projektarbeiten · Studienarbeiten · Bachelorarbeiten</p>
+<p align="center"><a href="LICENSE"><img alt="Lizenz: Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-blue.svg"></a></p>
 <p align="center"><code>LaTeX</code> · <code>KOMA-Script</code> · <code>BibLaTeX / Biber</code> · <code>IEEE</code> · <code>VS Code</code></p>
 <p align="center"><a href="#schnellstart"><strong>Download &amp; Schnellstart</strong></a> · <a href="#projektstruktur">Projektstruktur</a> · <a href="#beispiel-pdf">PDF-Vorschau</a></p>
 
-> **Inoffizielle studentische Vorlage.** Keine offizielle Veröffentlichung oder Bestätigung der DHBW. Maßgeblich sind die aktuellen Vorgaben des eigenen Studiengangs. Die öffentliche Weiterverbreitung steht unter dem Vorbehalt der Rechteklärung; siehe [Freigabestatus](RIGHTS.md).
+> **Inoffizielle studentische Vorlage.** Keine offizielle Veröffentlichung oder Bestätigung der DHBW. Maßgeblich sind die aktuellen Vorgaben des eigenen Studiengangs. Die Vorlage steht unter [Apache License 2.0](LICENSE). Herkunft und Autoren: [NOTICE](NOTICE); Hinweise zu Logos und Rechten: [RIGHTS.md](RIGHTS.md).
 
 ## Warum diese Vorlage?
 
@@ -25,17 +26,17 @@ Der Fokus liegt auf dem Schreiben statt auf der Formatierung. Die Vorlage bietet
 
 ### 1. Vorlage beziehen
 
-Auf der Startseite dieses Repositories **Code → Download ZIP** wählen und die Dateien in einen eigenen Projektordner entpacken. Eine Git-Installation ist dafür nicht nötig. Alternativ **Use this template → Create a new repository** wählen, sofern diese Funktion aktiviert ist. Vor der Rechtefreigabe bleibt der Zugriff beschränkt.
+Auf der Startseite dieses Repositories **Code → Download ZIP** wählen und die Dateien in einen eigenen Projektordner entpacken. Eine Git-Installation ist dafür nicht nötig. Alternativ **Use this template → Create a new repository** wählen, sofern diese Funktion aktiviert ist.
 
 Alternativ mit Git:
 
 ```bash
-git clone <Repository-URL> meine-arbeit
+git clone https://github.com/Philip-Sturm/Unofficial-DHBW-LaTeX-Template.git meine-arbeit
 cd meine-arbeit
 code .
 ```
 
-Die Repository-URL findest du unter **Code → HTTPS**. Für eine eigene Arbeit ein separates, entsprechend den Hochschul- und Unternehmensvorgaben geschütztes Projekt verwenden. Keine eigenen vertraulichen Inhalte in dieses Vorlagen-Repository pushen.
+Für eine eigene Arbeit ein separates, entsprechend den Hochschul- und Unternehmensvorgaben geschütztes Projekt verwenden. Keine eigenen vertraulichen Inhalte in dieses Vorlagen-Repository pushen.
 
 ### 2. LaTeX und Editor installieren
 
@@ -56,7 +57,7 @@ biber --version
 
 ### 3. Persönliche Angaben und Layout anpassen
 
-Bearbeite zunächst `metadata.tex`. Alternativ können persönliche Angaben in `metadata.local.tex` als einzelne Befehle überschrieben werden; diese Datei ist von Git ausgeschlossen. Die `\newif`-Definitionen bleiben dabei ausschließlich in `metadata.tex`.
+Empfohlen: Kopiere die unten gezeigten Metadaten-Befehle in eine neue Datei `metadata.local.tex` im Hauptverzeichnis und trage dort deine persönlichen Angaben ein. Diese Datei ist von Git ausgeschlossen und überschreibt die Platzhalter aus `metadata.tex`. Die `\newif`-Definitionen bleiben ausschließlich in `metadata.tex`. Alternativ kannst du `metadata.tex` direkt ändern, wenn die Ablage dafür freigegeben ist.
 
 ```latex
 \ArtDerArbeit{Projektarbeit T2000}
@@ -77,10 +78,10 @@ Bearbeite zunächst `metadata.tex`. Alternativ können persönliche Angaben in `
 
 Das Deckblatt funktioniert ohne Logos. Bei Bedarf die freigegebenen eigenen PNG-Dateien als `img/company-logo.png` und `img/university-logo.png` ablegen. Sie werden automatisch eingebunden und sind von Git ausgeschlossen. In der aktuellen Version sind keine Firmen- oder Hochschullogos enthalten. Verwende nur Logos, für die du Nutzungsrechte hast.
 
-Optionen in `metadata.tex`:
+Optionen in `metadata.tex` oder als einzelne Befehle in `metadata.local.tex`:
 
 ```latex
-\Sperrvermerktrue      % false-Variante: \Sperrvermerkfalse
+\Sperrvermerkfalse     % Nur bei Bedarf und nach Absprache auf true setzen
 \KIDokumentationtrue   % false-Variante: \KIDokumentationfalse
 ```
 
@@ -141,6 +142,9 @@ DHBW_LaTeX_Template/
 ├── ki_dokumentation.tex       # Dokumentation der KI-Nutzung
 ├── appendix1.tex             # Optionaler Anhang
 ├── appendix2.tex
+├── scripts/                  # Neutrale PDF-Vorschau erzeugen
+├── LICENSE                   # Apache License 2.0
+├── NOTICE                    # Ursprüngliche Autoren und Mitwirkende
 ├── .gitignore
 └── README.md
 ```
@@ -220,11 +224,11 @@ Leere Kapitel und Verzeichnisse sind im Ausgangszustand beabsichtigt.
 
 ## Herkunft, Rechte und Mitarbeit
 
-Die ursprünglichen Autoren sind laut `master.tex` Prof. Dr. Bernhard Drabant, Prof. Dr. Dennis Pfisterer und Prof. Dr. Julian Reichwald. Die studentische Überarbeitung und Repository-Pflege erfolgen durch Philip Sturm. Ein verwandtes öffentliches Ausgangsprojekt findet sich unter [pfisterer/DHBW_LaTeX_Template](https://github.com/pfisterer/DHBW_LaTeX_Template). Eine eindeutige Lizenz für die konkret verwendete Ausgangsfassung ist noch nicht nachgewiesen.
+Die ursprünglichen Autoren sind Prof. Dr. Bernhard Drabant, Prof. Dr. Dennis Pfisterer und Prof. Dr. Julian Reichwald. Die vollständigen übernommenen Autoren- und Mitwirkendenhinweise stehen in [NOTICE](NOTICE); die studentische Bearbeitung und Pflege erfolgen durch Philip Sturm. Diese eigenständige Variante basiert auf einer älteren Fassung von [pfisterer/DHBW_LaTeX_Template](https://github.com/pfisterer/DHBW_LaTeX_Template). Für neue Entwicklungen lohnt sich auch ein Blick auf die dortige Version 2.0.
 
-Die Rechte an Originalvorlage, fremden Texten und Logos verbleiben bei den jeweiligen Rechteinhabern. Es sind keine Logos im aktuellen Vorlagenstand enthalten. Den aktuellen Status der Weiterverbreitungsrechte und Lizenz dokumentiert [RIGHTS.md](RIGHTS.md). Die README ist keine Lizenzfreigabe.
+Die Weiterverbreitung der bearbeiteten Vorlage unter Apache 2.0 wurde schriftlich gestattet. Der vollständige Lizenztext steht in [LICENSE](LICENSE). Die Lizenz umfasst keine fremden Logos oder Markenrechte. Es werden keine Firmen- oder Hochschullogos mitgeliefert. Weitere Hinweise stehen in [RIGHTS.md](RIGHTS.md).
 
-Verbesserungsvorschläge können nach entsprechender Freigabe über **Issues** in diesem Repository eingebracht werden. Bitte dabei keine persönlichen oder betrieblich vertraulichen Dokumente veröffentlichen.
+Verbesserungsvorschläge können über **Issues** in diesem Repository eingebracht werden. Bitte dabei keine persönlichen oder betrieblich vertraulichen Dokumente veröffentlichen.
 
 ---
 <p align="center">Inoffizielle studentische Vorlage · Keine offizielle Veröffentlichung der DHBW</p>

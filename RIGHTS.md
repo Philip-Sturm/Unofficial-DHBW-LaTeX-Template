@@ -1,16 +1,12 @@
-# Herkunft und Weiterverbreitungsrechte
+# Herkunft, Lizenz und Marken
 
-**Status: Freigabe ausstehend – noch nicht zur öffentlichen Weiterverbreitung freigegeben.**
+Die Inoffizielle DHBW-LaTeX-Vorlage ist eine studentische Bearbeitung einer älteren Fassung des [DHBW-LaTeX-Templates](https://github.com/pfisterer/DHBW_LaTeX_Template).
 
-Die Grundlage bilden LaTeX-Dateien, die in `master.tex` Prof. Dr. Bernhard Drabant, Prof. Dr. Dennis Pfisterer und Prof. Dr. Julian Reichwald als ursprüngliche Autoren nennen. Die studentischen Anpassungen und Repository-Pflege erfolgen durch Philip Sturm. Die genaue Ausgangsfassung und eine ausdrückliche Weiterverbreitungslizenz sind noch zu klären. Ein verwandtes Projekt ist [pfisterer/DHBW_LaTeX_Template](https://github.com/pfisterer/DHBW_LaTeX_Template).
+Die öffentliche Weiterverbreitung dieser Bearbeitung unter der Apache License 2.0 wurde am 11. Dezember 2026 schriftlich gestattet. Der vollständige Lizenztext wurde aus dem Upstream-Release v2.0.0 übernommen: [LICENSE](LICENSE). Die ursprünglichen Autoren und Mitwirkenden sind in [NOTICE](NOTICE) aufgeführt; Philip Sturm ist als Bearbeiter ergänzt.
 
-Eine schriftliche Anfrage zur Veröffentlichung und zur zulässigen Lizenz wurde gestellt. Die Zustimmung ist noch nicht bestätigt.
+- Die Vorlage ist kein offizielles Angebot der DHBW. Maßgeblich sind die aktuellen Vorgaben des jeweiligen Studiengangs.
+- Die Apache-Lizenz gewährt keine Rechte an fremden Marken oder Logos. Diese Distribution enthält weder DHBW- noch Firmenlogos. Lokal hinzugefügte Logos unterliegen den Bedingungen der jeweiligen Rechteinhaber.
+- Eigene wissenschaftliche Inhalte, personenbezogene Daten und betriebliche Dokumente werden durch die Lizenz der Vorlage nicht automatisch zur Veröffentlichung freigegeben.
+- Private Korrespondenz zur Freigabe wird nicht veröffentlicht.
 
-- Keine Open-Source-Lizenz für den gesamten Bestand behaupten oder hinzufügen, solange die Rechte nicht geklärt sind.
-- Nach Freigabe die vereinbarte Lizenz im Originalwortlaut als `LICENSE` aufnehmen, die ggf. erforderlichen Rechte- und Urheberhinweise erhalten und diesen Status aktualisieren.
-- Keine Hochschul- oder Firmenlogos mitliefern. Anwender können eigene freigegebene Logos lokal ergänzen.
-- Die Bezeichnung DHBW beschreibt den vorgesehenen Einsatz; keine offizielle Zugehörigkeit, Unterstützung oder geprüfte Konformität behaupten.
-- Auch die Beispiel-PDF unterliegt den einschlägigen Rechten; erst nach Freigabe öffentlich bereitstellen.
-- Keine persönlichen oder vertraulichen Inhalte, privaten E-Mails oder betrieblichen Dokumente veröffentlichen.
-
-Dieses Dokument ist eine Statusnotiz, keine Lizenz und keine rechtliche Garantie.
+Die Änderungen gegenüber der Ausgangsvorlage sind in [CHANGELOG.md](CHANGELOG.md) zusammengefasst. Die Originalhinweise bleiben erhalten.

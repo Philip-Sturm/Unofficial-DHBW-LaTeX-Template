@@ -1,28 +1,31 @@
-# Veröffentlichung vorbereiten – Maintainer-Checkliste
+# Veröffentlichung – Maintainer-Checkliste
 
-Der aktuelle Stand ist ein privater Release-Kandidat. Die ursprüngliche Entwicklungshistorie enthält gelöschte Logo-Dateien und darf nicht ungeprüft veröffentlicht werden.
+Dieses Repository ist die separate, aus der bereinigten Vorlage erzeugte Veröffentlichungskopie. Das alte private Entwicklungsrepository mit historischen Logos bleibt privat.
 
-## Sauberes Veröffentlichungs-Repository
+## Rechte und Herkunft
 
-1. Im bisherigen privaten Repository **Use this template → Create a new repository** wählen (kein Fork).
-2. Name: `Unofficial-DHBW-LaTeX-Template`, Sichtbarkeit: **Private**. **Include all branches** ausgeschaltet lassen.
-3. Das neue Repository unter **Settings → General → Template repository** ebenfalls als Vorlage markieren. Beschreibung: „Inoffizielle, modulare LaTeX-Vorlage für wissenschaftliche Arbeiten an der DHBW“.
-4. Prüfen, dass der neue Verlauf mit einem Initial-Commit startet, keine alten Logo-Dateien, privaten Metadaten, alten Releases oder weiteren Referenzen vorhanden sind und alle Dateien dem geprüften Stand entsprechen. Das alte Repository bleibt privat.
-5. Die Beispiel-PDF im neuen Repository erstellen: `python scripts/build-preview.py` (Python 3, Git, pdfLaTeX und Biber erforderlich; unter Windows ggf. `py -3` verwenden). Das Skript verwendet ausschließlich den versionierten Stand von HEAD und schreibt die PDF außerhalb des Repositories. Die PDF kann nach Freigabe als Release-Anhang hochgeladen werden.
+- [x] Schriftliche Genehmigung zur Weiterverbreitung unter Apache 2.0 erhalten (11.12.2026).
+- [x] Originale LICENSE aus Upstream v2.0.0 übernommen.
+- [x] Originale NOTICE mit zusätzlichem Bearbeiterhinweis übernommen.
+- [ ] Bearbeitete LaTeX-Quelldateien kennzeichnen und prüfen.
+- [x] Inoffiziellen Charakter und lokale Logo-Nutzung dokumentiert.
 
-[GitHub: Repository aus einer Vorlage erstellen](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
+## Vor Veröffentlichung prüfen
 
-## Rechtliche Freigabe (vor Public)
+- [ ] Neutralen Build aus frischem Checkout und die Beispiel-PDF prüfen.
+- [ ] Git-Historie, Branches, Tags, Releases und Dateiinhalte abschließend auf personenbezogene Daten, vertrauliche Inhalte und Logos prüfen.
+- [ ] Repository als Template markieren und Beschreibung kontrollieren.
+- [ ] Nach gemeinsamer Freigabe: Settings → General → Danger Zone → Change repository visibility → Public.
+- [ ] Release `v1.0.0` erstellen. Neutrale Beispiel-PDF als Release-Anhang beifügen (optional).
+- [ ] Download, Lizenzanzeige und Template-Funktion ohne Anmeldung prüfen.
+- [ ] Prof. Pfisterer den Link und den geplanten Beitrag zur Upstream-Vorlage senden.
 
-- [ ] Schriftliche Zustimmung der erforderlichen Rechteinhaber zur öffentlichen Weiterverbreitung der bearbeiteten Vorlage eingeholt.
-- [ ] Zulässige Lizenz und etwaige Auflagen für Originalvorlage und Bearbeitung schriftlich geklärt.
-- [ ] `LICENSE` mit der vereinbarten Lizenz hinzugefügt; nötige Copyright- und Autorenhinweise erhalten.
-- [ ] `RIGHTS.md` auf bestätigte Rechte/Lizenz aktualisiert; keine privaten Freigabe-E-Mails veröffentlichen.
-- [ ] README enthält weiterhin den Hinweis „inoffiziell“; Freigabestatus und Downloadhinweise stimmen.
-- [ ] Neutrale Beispiel-PDF erneut geprüft, keine Firmen-/Hochschullogos oder persönlichen Angaben; Rechte für Veröffentlichung geklärt.
-- [ ] Keine unzulässigen Inhalte in Dateien, Historie, Branches, Tags, Releases oder sonstigen öffentlichen Referenzen.
-- [ ] Vollständige Kompilierung im neuen Repository getestet.
-- [ ] Erst jetzt **Settings → General → Danger Zone → Change repository visibility → Public**.
-- [ ] Optional: Release `v1.0.0` mit neutraler Beispiel-PDF erstellen und öffentliche Download-/Template-Funktion ohne Anmeldung prüfen.
+## Vorschau erzeugen
 
-Bei einer Ablehnung oder unklaren Freigabe bleibt das Repository privat; keine eigene Lizenz für fremde Teile vergeben.
+Aus einem Git-Checkout mit installierten LaTeX-Paketen:
+
+```bash
+python scripts/build-preview.py
+```
+
+Das Skript verwendet ausschließlich versionierte HEAD-Dateien, keine lokalen Metadaten oder Logos, und speichert das Ergebnis standardmäßig neben dem Repository. Vor Veröffentlichung das Ergebnis visuell prüfen.
