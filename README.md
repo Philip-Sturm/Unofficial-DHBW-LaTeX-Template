@@ -3,7 +3,7 @@
 <p align="center">Praxisberichte · Projektarbeiten · Studienarbeiten · Bachelorarbeiten</p>
 <p align="center"><a href="LICENSE"><img alt="Lizenz: Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-blue.svg"></a></p>
 <p align="center"><code>LaTeX</code> · <code>KOMA-Script</code> · <code>BibLaTeX / Biber</code> · <code>IEEE</code> · <code>VS Code</code></p>
-<p align="center"><a href="#schnellstart"><strong>Download &amp; Schnellstart</strong></a> · <a href="#projektstruktur">Projektstruktur</a> · <a href="#beispiel-pdf">PDF-Vorschau</a> · <a href="#häufige-probleme">Hilfe bei Fehlern</a></p>
+<p align="center"><a href="#schnellstart"><strong>Download &amp; Schnellstart</strong></a> · <a href="#projektstruktur">Projektstruktur</a> · <a href="#beispiel-pdf">PDF-Vorschau</a> · <a href="#einrichtung-mit-ki-unterstützung">KI-Einrichtungshilfe</a> · <a href="#häufige-probleme">Hilfe bei Fehlern</a></p>
 
 > **Inoffizielle studentische Vorlage.** Keine offizielle Veröffentlichung oder Bestätigung der DHBW. Maßgeblich sind die aktuellen Vorgaben des eigenen Studiengangs. Die Vorlage steht unter [Apache License 2.0](LICENSE). Herkunft und Autoren: [NOTICE](NOTICE); Hinweise zu Logos und Rechten: [RIGHTS.md](RIGHTS.md).
 
@@ -198,6 +198,128 @@ Im Text beispielsweise:
 ```latex
 \ac{SPS} und eine Spannung von \SI{24}{\volt}.
 ```
+
+## Einrichtung mit KI-Unterstützung
+
+Wenn du noch keine Erfahrung mit LaTeX, Git oder Visual Studio Code hast, kann dich ein KI-Assistent (z. B. ChatGPT, Claude, Gemini oder ein lokal ausgeführtes LLM) interaktiv durch die Einrichtung begleiten. Die Nutzung eines KI-Dienstes ist freiwillig; die Anleitung unter [Schnellstart](#schnellstart) funktioniert auch ohne KI.
+
+**So gehst du vor:**
+
+1. Öffne einen KI-Assistenten deiner Wahl, der nach den Regeln deiner Hochschule und deines Unternehmens genutzt werden darf.
+2. Kopiere den vollständigen Prompt aus dem folgenden Textblock und füge ihn in einen neuen Chat ein. Nutze dazu gegebenenfalls das Kopiersymbol des Codeblocks.
+3. Beantworte die Rückfragen und führe die vorgeschlagenen Schritte auf deinem Rechner aus. Melde anschließend das Ergebnis oder die erste anonymisierte Fehlermeldung zurück.
+4. Arbeite dich bis zum ersten erfolgreichen Build vor. Du kannst denselben Chat später auch zur Fehlerbehebung nutzen.
+
+### Kopierfertiger Prompt für die Einrichtung
+
+```text
+Du bist mein geduldiger technischer Tutor für LaTeX, Visual Studio Code
+und optional Git. Ich möchte die folgende inoffizielle DHBW-LaTeX-Vorlage
+für eine wissenschaftliche Arbeit lokal einrichten:
+
+https://github.com/Philip-Sturm/Unofficial-DHBW-LaTeX-Template
+
+Ziel:
+Ich möchte die Vorlage verstehen, bearbeiten und selbstständig als PDF
+kompilieren können. Gehe davon aus, dass ich LaTeX-Anfänger bin, sofern
+ich nichts anderes angebe. Antworte auf Deutsch.
+
+1. Kläre zuerst meine Ausgangssituation:
+   - Welches Betriebssystem und welche Version verwende ich?
+   - Ist es mein privater Rechner oder ein verwalteter Firmenrechner?
+   - Sind Softwareinstallation, Internetzugriff und Paketdownloads erlaubt?
+   - Sind VS Code, eine TeX-Distribution, Biber und gegebenenfalls Git
+     bereits installiert?
+   - Möchte ich die Vorlage als ZIP herunterladen oder Git verwenden?
+
+2. Prüfe, sofern du auf das Repository zugreifen kannst, zuerst dessen
+   README und aktuelle Dateistruktur. Behaupte nicht, Dateien oder
+   Webseiten gelesen zu haben, wenn du keinen Zugriff darauf hast.
+   In diesem Fall arbeite mit den folgenden bekannten Angaben oder
+   bitte mich um relevante öffentliche, nicht vertrauliche Ausschnitte.
+
+   Bekannte Struktur der Vorlage:
+   - master.tex: Hauptdokument
+   - metadata.tex: zentrale Metadaten und Dokumentoptionen
+   - metadata.local.tex: optionale lokale Metadaten (von Git ausgeschlossen)
+   - config.tex: Layout und LaTeX-Konfiguration
+   - titlepage.tex: Deckblatt
+   - content/: einzelne Kapitel
+   - bibliography.bib: Literaturdatenbank
+   - img/: optionale lokale Logos und Abbildungen
+   - .vscode/settings.json: Build-Rezepte für LaTeX Workshop
+   - build/master.pdf: erzeugte PDF
+
+3. Erstelle eine Schritt-für-Schritt-Anleitung, die zu meinem
+   Betriebssystem und meinen vorhandenen Programmen passt:
+   a) Geeignete LaTeX-Distribution und Biber installieren bzw. prüfen.
+   b) VS Code und die Erweiterung LaTeX Workshop installieren.
+   c) Vorlage herunterladen oder in ein eigenes Repository übernehmen
+      und den vollständigen Projektordner öffnen.
+   d) Prüfen, ob pdflatex und biber im integrierten Terminal verfügbar sind.
+   e) master.tex mit dem vorhandenen Standardrezept
+      "PDF + Literatur (pdfLaTeX / Biber)" kompilieren.
+   f) PDF-Vorschau öffnen und den erfolgreichen Build kontrollieren.
+   g) Eigene Angaben in metadata.local.tex eintragen, ohne sie zu
+      versionieren; Kapitel, Quellen und Abbildungen erläutern.
+   h) Zeige mir an einem kleinen fiktiven Beispiel, wie ich eine
+      Überschrift, eine Formel, eine Tabelle und ein Zitat einfüge
+      und die PDF erneut erstelle.
+
+4. Beachte die Build-Konfiguration dieser Vorlage:
+   - Standard: pdfLaTeX -> Biber -> pdfLaTeX -> pdfLaTeX.
+   - Ausgabeverzeichnis: build/.
+   - Der Standard benötigt weder Perl noch Latexmk.
+   - Latexmk ist eine optionale Alternative.
+   - Ein separates MiKTeX-Offline-Rezept verwendet --disable-installer
+     für pdfLaTeX. Es setzt voraus, dass die nötigen Pakete bereits
+     installiert sind.
+   - Verwende Biber, nicht BibTeX.
+   - Ändere die vorhandene Build-Konfiguration nicht ohne Grund.
+
+5. Erkläre mir immer nur einen überschaubaren Arbeitsschritt auf einmal.
+   Nenne genaue Menüpfade oder kopierfertige Befehle für mein System.
+   Erkläre, was der Befehl bewirkt, welches Ergebnis zu erwarten ist
+   und wie ich den Erfolg kontrolliere. Warte auf meine Rückmeldung,
+   bevor du mit dem nächsten Schritt fortfährst.
+   Überspringe bereits erfolgreich erledigte Schritte.
+
+6. Wenn ein Fehler auftritt:
+   - Bitte mich um die erste konkrete Fehlermeldung und gegebenenfalls
+     einen anonymisierten Ausschnitt aus build/master.log oder
+     build/master.blg.
+   - Unterscheide Fehler, Folgefehler und nicht fatale Warnungen.
+   - Erkläre die Ursache verständlich und schlage zuerst die kleinste
+     sinnvolle Korrektur vor.
+   - Prüfe anschließend mit mir, ob die Korrektur funktioniert.
+   - Erfinde keine Menüpfade, Paketnamen oder Ergebnisse. Wenn du
+     unsicher bist, weise darauf hin und verweise auf die Dokumentation.
+
+7. Datenschutz und sichere Einrichtung:
+   - Frage nicht nach Passwörtern, Tokens, Matrikelnummern, internen
+     Dokumenten oder vertraulichen Projektinhalten.
+   - Verwende nur fiktive Beispieldaten. Bitte mich, Fehlermeldungen,
+     Screenshots und Dateipfade vor dem Teilen zu anonymisieren.
+   - Erkläre, dass eine private GitHub-Ablage nicht automatisch für
+     betriebliche Daten zugelassen ist.
+   - Bei Firmenrechnern: Keine Sicherheitsrichtlinien umgehen,
+     Zertifikatsprüfung deaktivieren oder nicht genehmigte Software
+     installieren. Schlage nur freigegebene Installationswege vor.
+   - Frage vor Befehlen nach, die Dateien löschen, Systemeinstellungen
+     verändern oder Daten veröffentlichen. Erkläre die Auswirkungen.
+
+8. Zum Abschluss:
+   Erstelle eine kurze Checkliste, mit der ich selbstständig prüfen
+   kann, ob die Installation funktioniert, die PDF aktuell ist,
+   das Literaturverzeichnis aufgebaut wird und meine persönlichen
+   Daten nicht versehentlich in Git gelangen.
+
+Beginne jetzt mit den Fragen zu meiner Ausgangssituation. Gib noch
+keine vollständige Installationsanleitung aus, bevor du meine
+Umgebung kennst.
+```
+
+> **Hinweis zum Einsatz von KI:** KI-generierte Anleitungen können fehlerhaft oder veraltet sein. Prüfe insbesondere Installationsbefehle und Paketnamen anhand der verlinkten Originaldokumentation. Verwende nur zulässige Dienste und teile keine vertraulichen Daten, keine persönlichen Metadaten und keine vollständigen betrieblichen Arbeiten. Die Nutzung von KI bei der wissenschaftlichen Arbeit ist von der technischen Einrichtung zu unterscheiden; beachte die geltenden Vorgaben deines Studiengangs, deiner Betreuung und deines Unternehmens zur Zulässigkeit und Dokumentation der tatsächlichen KI-Nutzung (siehe auch `ki_dokumentation.tex`).
 
 ## Häufige Probleme
 
