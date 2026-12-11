@@ -11,6 +11,7 @@
 - Autorenhinweise und dokumentierter Freigabestatus.
 
 - Freigabe zur Weiterverbreitung unter Apache 2.0 erhalten; LICENSE und NOTICE übernommen.
-- Sperrvermerk standardmäßig deaktiviert.
+- Sperrvermerk standardmäßig deaktiviert; bearbeitete LaTeX-Quelldateien mit Lizenzhinweisen versehen.
+- Unterstützung für mathematische Mengensymbole ergänzt (amssymb).
 
 Die Veröffentlichung erfolgt nach abschließender technischer und manueller Prüfung.

@@ -7,7 +7,7 @@ Dieses Repository ist die separate, aus der bereinigten Vorlage erzeugte Veröff
 - [x] Schriftliche Genehmigung zur Weiterverbreitung unter Apache 2.0 erhalten (11.12.2026).
 - [x] Originale LICENSE aus Upstream v2.0.0 übernommen.
 - [x] Originale NOTICE mit zusätzlichem Bearbeiterhinweis übernommen.
-- [ ] Bearbeitete LaTeX-Quelldateien kennzeichnen und prüfen.
+- [x] Bearbeitete LaTeX-Quelldateien gekennzeichnet.
 - [x] Inoffiziellen Charakter und lokale Logo-Nutzung dokumentiert.
 
 ## Vor Veröffentlichung prüfen
