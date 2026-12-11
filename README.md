@@ -87,7 +87,7 @@ Optionen in `metadata.tex` oder als einzelne Befehle in `metadata.local.tex`:
 
 ### 4. PDF erstellen
 
-Öffne `master.tex` in VS Code und starte **LaTeX Workshop: Build LaTeX project** (`Ctrl + Alt + B`). Die PDF-Vorschau öffnest du mit `Ctrl + Alt + V`. Das Standardrezept führt pdfLaTeX → Biber → pdfLaTeX → pdfLaTeX aus. Das Ergebnis liegt unter `build/master.pdf`. Beim Speichern wird automatisch kompiliert. Über **LaTeX Workshop: Build with recipe** kannst du alternativ den Offline-Build für MiKTeX oder Latexmk auswählen.
+Öffne `master.tex` in VS Code und klicke oben rechts im Editor auf den **Play-/Build-Button (▶)**. Alternativ kannst du **LaTeX Workshop: Build LaTeX project** über die Befehlspalette oder mit `Ctrl + Alt + B` starten. Die PDF-Vorschau öffnest du über das Vorschau-Symbol oben rechts, den Befehl **View LaTeX PDF file** oder `Ctrl + Alt + V`. Tastenkombinationen können je nach Betriebssystem und individueller Belegung abweichen. Das Standardrezept führt pdfLaTeX → Biber → pdfLaTeX → pdfLaTeX aus. Das Ergebnis liegt unter `build/master.pdf`. Beim Speichern wird automatisch kompiliert. Über **LaTeX Workshop: Build with recipe** kannst du alternativ den Offline-Build für MiKTeX oder Latexmk auswählen.
 
 Optional mit installiertem Latexmk direkt im Terminal:
 
@@ -354,6 +354,7 @@ Du musst nicht jede Warnung verstehen, um mit LaTeX anfangen zu können. Suche z
 | Kein TeX-Symbol / keine Build-Funktion in VS Code | Die Erweiterung **LaTeX Workshop** installieren bzw. aktivieren und `master.tex` öffnen. |
 | `Cannot find LaTeX root file` | Den Projektordner öffnen und `master.tex` als Hauptdatei bauen. Kapiteldateien sind keine eigenständigen Dokumente. |
 | `File 'content/… .tex' not found` | ZIP vollständig entpacken, Unterordner beibehalten und Dateiname/`\input`-Pfad kontrollieren. |
+| `Ctrl + Alt + B` bzw. `Ctrl + Alt + V` funktioniert nicht | Den Build- bzw. Vorschau-Button oben rechts oder die Befehlspalette verwenden. Unter **Preferences: Open Keyboard Shortcuts** (`Ctrl+K`, anschließend `Ctrl+S`) nach `LaTeX Workshop` suchen und bei Bedarf die Belegung ändern. Andere Programme können Tastenkombinationen ebenfalls abfangen. |
 | Das Rezept fehlt in der Auswahl | Prüfen, ob `.vscode/settings.json` beim Download mitgekommen ist und VS Code den richtigen Ordner als Workspace geöffnet hat. |
 | Automatischer Build startet zu oft | In der lokalen Workspace-Konfiguration `"latex-workshop.latex.autoBuild.run": "never"` setzen. Manuell über die Befehlspalette bauen. |
 
