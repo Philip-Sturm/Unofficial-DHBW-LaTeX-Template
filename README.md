@@ -3,7 +3,7 @@
 <p align="center">Praxisberichte · Projektarbeiten · Studienarbeiten · Bachelorarbeiten</p>
 <p align="center"><a href="LICENSE"><img alt="Lizenz: Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-blue.svg"></a></p>
 <p align="center"><code>LaTeX</code> · <code>KOMA-Script</code> · <code>BibLaTeX / Biber</code> · <code>IEEE</code> · <code>VS Code</code></p>
-<p align="center"><a href="#schnellstart"><strong>Download &amp; Schnellstart</strong></a> · <a href="#projektstruktur">Projektstruktur</a> · <a href="#beispiel-pdf">PDF-Vorschau</a></p>
+<p align="center"><a href="#schnellstart"><strong>Download &amp; Schnellstart</strong></a> · <a href="#projektstruktur">Projektstruktur</a> · <a href="#beispiel-pdf">PDF-Vorschau</a> · <a href="#häufige-probleme">Hilfe bei Fehlern</a></p>
 
 > **Inoffizielle studentische Vorlage.** Keine offizielle Veröffentlichung oder Bestätigung der DHBW. Maßgeblich sind die aktuellen Vorgaben des eigenen Studiengangs. Die Vorlage steht unter [Apache License 2.0](LICENSE). Herkunft und Autoren: [NOTICE](NOTICE); Hinweise zu Logos und Rechten: [RIGHTS.md](RIGHTS.md).
 
@@ -201,17 +201,210 @@ Im Text beispielsweise:
 
 ## Häufige Probleme
 
+Du musst nicht jede Warnung verstehen, um mit LaTeX anfangen zu können. Suche zuerst nach deiner konkreten Fehlermeldung (Strg+F im Browser). Die folgenden Lösungen sind auf diese Vorlage mit pdfLaTeX, BibLaTeX/Biber und dem Ausgabeverzeichnis `build/` abgestimmt.
+
+### Erste Hilfe: In fünf Schritten zum Fehler
+
+1. Öffne den **gesamten Projektordner** in VS Code (nicht nur eine einzelne Kapiteldatei) und speichere alle Änderungen.
+2. Öffne `master.tex`. Wähle über die Befehlspalette (`Ctrl+Shift+P`, auf macOS `Cmd+Shift+P`) **LaTeX Workshop: Build with recipe** und anschließend **PDF + Literatur (pdfLaTeX / Biber)**.
+3. Bei einem Fehler: Öffne das Ausgabe-Fenster (View → Output / Ansicht → Ausgabe), wähle den LaTeX-Workshop-Ausgabekanal und lies die **erste tatsächliche Fehlermeldung**. Die Datei `build/master.log` enthält das LaTeX-Protokoll; `build/master.blg` enthält das Biber-Protokoll, sofern der jeweilige Schritt gestartet wurde.
+4. Behebe zunächst diesen ersten Fehler. Spätere Meldungen sind häufig Folgefehler. Bei einer Dateiangabe wie `content/01_einleitung.tex:42` liegt der Fehler häufig in oder vor Zeile 42.
+5. Baue erneut vollständig. Wenn das Problem nach Änderungen an Quellen oder Paketen bestehen bleibt, bereinige die Hilfsdateien wie [unten beschrieben](#hilfsdateien-bereinigen).
+
+> **Wichtig:** Eine vorhandene PDF bedeutet nicht zwingend, dass der letzte Build erfolgreich war. Bei einem abgebrochenen Build kann noch die alte PDF angezeigt werden.
+
+### Installation, Pakete und VS Code
+
+| Fehlermeldung / Symptom | Was tun? |
+| --- | --- |
+| `pdflatex is not recognized` / `command not found` / `spawn pdflatex ENOENT` | TeX-Distribution installieren. Prüfen, ob `pdflatex --version` im integrierten Terminal funktioniert. Nach der Installation VS Code vollständig schließen und neu starten. Falls nötig den von der Distribution vorgesehenen PATH-Eintrag prüfen. |
+| `spawn biber ENOENT` / `biber: command not found` | Biber über dieselbe TeX-Distribution installieren; danach `biber --version` prüfen. |
+| `latexmk: command not found` / `perl not found` | Das Standardrezept **PDF + Literatur (pdfLaTeX / Biber)** nutzen. Perl und Latexmk sind dafür nicht erforderlich. |
+| `File 'scrreprt.cls' not found` | KOMA-Script fehlt. Bei MiKTeX das Paket `koma-script` installieren; bei TeX Live die entsprechende Paketgruppe bzw. das Paket über den zuständigen Paketmanager installieren. |
+| `File '… .sty' not found` | Das zugehörige LaTeX-Paket fehlt. Den Dateinamen aus der Fehlermeldung ermitteln und das Paket über die TeX-Distribution installieren. Dateiname und Paketname müssen nicht identisch sein. |
+| `File 'ieee.bbx' not found` / `Style 'ieee' not found` | Das Paket `biblatex-ieee` installieren. |
+| `Unknown option` bei einem unveränderten Template / undefinierte Paketbefehle | TeX-Distribution und Pakete auf einen zusammenpassenden Stand aktualisieren. Nicht wahllos Optionen entfernen. |
+| Kein TeX-Symbol / keine Build-Funktion in VS Code | Die Erweiterung **LaTeX Workshop** installieren bzw. aktivieren und `master.tex` öffnen. |
+| `Cannot find LaTeX root file` | Den Projektordner öffnen und `master.tex` als Hauptdatei bauen. Kapiteldateien sind keine eigenständigen Dokumente. |
+| `File 'content/… .tex' not found` | ZIP vollständig entpacken, Unterordner beibehalten und Dateiname/`\input`-Pfad kontrollieren. |
+| Das Rezept fehlt in der Auswahl | Prüfen, ob `.vscode/settings.json` beim Download mitgekommen ist und VS Code den richtigen Ordner als Workspace geöffnet hat. |
+| Automatischer Build startet zu oft | In der lokalen Workspace-Konfiguration `"latex-workshop.latex.autoBuild.run": "never"` setzen. Manuell über die Befehlspalette bauen. |
+
+#### Prüfen, welche TeX-Installation wirklich verwendet wird
+
+Im integrierten VS-Code-Terminal:
+
+```text
+pdflatex --version
+biber --version
+```
+
+Unter Windows (PowerShell):
+
+```powershell
+Get-Command pdflatex,biber -All
+```
+
+Unter Linux/macOS:
+
+```bash
+command -v pdflatex
+command -v biber
+```
+
+Wenn mehrere Distributionen installiert sind, sicherstellen, dass pdfLaTeX, Biber und die zugehörigen Pakete zur selben Installation gehören. Bei einer zentral verwalteten TeX-Live-Installation die Paketverwaltung der Linux-Distribution verwenden; bei einer separat installierten TeX-Live-Distribution deren `tlmgr`. Keine Paketmanager für dieselbe Installation mischen.
+
+### MiKTeX auf Windows und Firmenrechnern
+
+| Fehlermeldung / Symptom | Was tun? |
+| --- | --- |
+| Paketinstallation startet nicht / fehlende Pakete | MiKTeX Console öffnen, Updates prüfen und fehlende Pakete im Bereich Packages installieren. Online-Paketinstallation nur nutzen, wenn sie im jeweiligen Netzwerk erlaubt ist. |
+| `Couldn't resolve host` / `Connection timed out` / `SSL certificate problem` | Erreichbarkeit des freigegebenen Paketservers prüfen. Bei Proxy-, Zertifikats- oder Netzwerksperren die IT kontaktieren; keine Zertifikatsprüfung deaktivieren. |
+| Paketdatenbank ist gesperrt / `The process cannot access the file` | Laufende Builds beenden, PDF-Viewer und weitere MiKTeX-Instanzen schließen, gegebenenfalls den Rechner neu starten. Updates nicht parallel zu einem Build ausführen. |
+| Adminrechte fehlen | Freigegebene Benutzerinstallation oder Softwareverteilung des Unternehmens nutzen. Wenn MiKTeX systemweit installiert ist, notwendige administrative Updates durch die IT vornehmen lassen. |
+| `--disable-installer` wird nicht erkannt | Das MiKTeX-Offline-Rezept nur mit MiKTeX verwenden. Bei TeX Live das Standardrezept wählen. |
+| Offline-Build meldet fehlende `.sty`- oder `.cls`-Dateien | Die benötigten Pakete zuerst aus einem freigegebenen lokalen Repository installieren. Der Offline-Build verhindert automatische Paketinstallation; er ersetzt sie nicht. |
+
+<details>
+<summary><strong>MiKTeX ohne Internetzugriff: lokales Paketrepository vorbereiten</strong></summary>
+
+Falls der Firmenrechner keine Verbindung zu den MiKTeX-Paketservern herstellen darf, ist ein **lokales Paketrepository** eine mögliche, mit der IT abzustimmende Lösung.
+
+1. Auf einem dafür zugelassenen Rechner mit Internetzugriff und installiertem `miktexsetup` einen vollständigen Paketbestand herunterladen. Beispiel für Linux/macOS:
+
+   ```bash
+   miktexsetup --verbose --local-package-repository="$HOME/MiKTeX-Repository" --package-set=complete download
+   ```
+
+   Unter Windows mit dem entsprechenden MiKTeX-Setup-Werkzeug einen lokalen Paketordner anlegen; siehe die [offizielle Anleitung](https://miktex.org/howto/local-repository). Ein vollständiges Repository benötigt mehrere GB Speicherplatz. Die Dauer und Größe variieren.
+
+2. Das vollständige Repository einschließlich Paketdatenbanken und Metadaten über einen **vom Unternehmen freigegebenen** Übertragungsweg bereitstellen. Keine Unternehmensrichtlinien umgehen.
+3. In MiKTeX Console das lokale Verzeichnis als Paketquelle auswählen.
+4. Updates und erforderliche Pakete aus dieser Quelle installieren. Bei einer gemeinsamen Installation den durch die IT vorgesehenen Benutzermodus bzw. Administratormodus beachten.
+5. In VS Code **LaTeX Workshop: Build with recipe → MiKTeX offline (ohne Paketinstallation)** wählen.
+
+Das Rezept verwendet `--disable-installer` für pdfLaTeX. Es funktioniert nur, wenn bereits alle benötigten Pakete und Biber vorhanden sind; es ist keine Garantie für einen vollständig netzwerkisolierten Rechner.
+
+Offizielle Hilfe: [MiKTeX Console](https://miktex.org/howto/miktex-console) · [Lokales Paketrepository](https://miktex.org/howto/local-repository) · [MiKTeX FAQ](https://miktex.org/faq).
+
+</details>
+
+### Literaturverzeichnis, Zitate und Biber
+
+| Fehlermeldung / Symptom | Was tun? |
+| --- | --- |
+| Zitate erscheinen als `[?]`, Fragezeichen oder als Schlüssel | Prüfe, ob der Schlüssel exakt mit dem Eintrag in `bibliography.bib` übereinstimmt. Vollständigen Build mit Biber ausführen. |
+| Literaturverzeichnis ist leer | Nur zitierte Quellen werden normalerweise ausgegeben. Mindestens eine echte Quelle mit `\autocite{schluessel}` zitieren. Zum vorübergehenden Test können alle Einträge über `\nocite{*}` ausgegeben werden. Vor der Abgabe prüfen, ob dies erwünscht ist. |
+| `Please (re)run Biber` | Standardrezept vollständig ausführen; nicht nur einmal pdfLaTeX starten. |
+| `Cannot find 'master.bcf'` | Zuerst muss pdfLaTeX erfolgreich laufen. Bei dieser Vorlage liegt die BCF-Datei in `build/`. Biber aus dem Projektordner mit `biber --output-directory=build master` aufrufen. |
+| `Found biblatex control file version … expected …` | BibLaTeX und Biber sind nicht kompatibel. Beide über dieselbe Distribution gemeinsam aktualisieren, anschließend Hilfsdateien bereinigen und neu bauen. |
+| `BibTeX subsystem: … syntax error` | Auch Biber liest BibTeX-formatierte `.bib`-Dateien. Den in `build/master.blg` genannten Eintrag auf fehlende Kommata, Klammern oder ungültige Zeichen prüfen. |
+| `Duplicate entry key` | Jeden Literatur-Schlüssel nur einmal verwenden, auch wenn dieselbe Quelle mehrfach zitiert wird. |
+| Literaturformat entspricht nicht den Vorgaben | In `master.tex` die BibLaTeX-Option `style=ieee` anpassen, falls dein Studiengang einen anderen Stil verlangt. Das dazugehörige Paket muss installiert sein. |
+
+### Typische Fehler beim Schreiben
+
+| Fehlermeldung | Ursache und Lösung |
+| --- | --- |
+| `Undefined control sequence` | Ein Befehl ist falsch geschrieben oder das zugehörige Paket fehlt. Den ersten unbekannten Befehl in der Fehlermeldung prüfen. |
+| `Missing $ inserted` | Mathematikzeichen außerhalb des Mathemodus, z. B. `_` oder `^`. Formeln mit `$...$` oder `\( ... \)` schreiben; einen normalen Unterstrich mit `\_`. |
+| `Extra alignment tab has been changed to \cr` / `Misplaced alignment tab character &` | In Tabellen stimmt häufig die Anzahl der Spalten nicht. Im normalen Text `\&` statt `&` verwenden. |
+| `Runaway argument` / `File ended while scanning use of …` | Eine geschweifte Klammer oder ein Befehlsargument fehlt. Auch die Zeilen vor der angegebenen Fehlerstelle überprüfen. |
+| `\begin{…} ended by \end{…}` | Umgebungen nicht korrekt geschlossen oder verschachtelt. Namen von `\begin` und `\end` vergleichen. |
+| `Unicode character … not set up for use with LaTeX` | Ein kopiertes Zeichen wird von pdfLaTeX nicht unterstützt. Beispielsweise `\(\mu\)` für ein mathematisches µ verwenden oder die passende LaTeX-Schreibweise wählen. Dateien als UTF-8 speichern. |
+| `Command … already defined` | Ein Befehl oder eine Definition wird mehrfach geladen. Bei `metadata.local.tex` nur Metadatenbefehle und Schalter übernehmen, nicht nochmals `\newif` definieren. |
+| `Label(s) may have changed` / `There were undefined references` | Vollständigen Build wiederholen; bei fortbestehendem Fehler prüfen, ob `\label` und `\ref` exakt denselben Schlüssel verwenden. |
+| `Label … multiply defined` | Jede Marke für eine Abbildung, Tabelle oder Gleichung eindeutig benennen. |
+| `Overfull \hbox` | Eine Zeile, Tabelle oder Grafik ist zu breit. PDF an der betroffenen Stelle prüfen, z. B. lange URLs umbrechen oder Tabellenspalten anpassen. |
+| `Underfull \hbox` | LaTeX kann eine Zeile nicht optimal füllen. PDF prüfen; nicht jede Meldung erfordert eine Änderung. |
+
+<details>
+<summary><strong>Sonderzeichen richtig schreiben</strong></summary>
+
+| Gewünschtes Zeichen | LaTeX-Eingabe im normalen Text |
+| --- | --- |
+| % | `\%` |
+| & | `\&` |
+| _ | `\_` |
+| # | `\#` |
+| $ | `\$` |
+| { und } | `\{` und `\}` |
+| Backslash | `\textbackslash{}` |
+| ^ | `\textasciicircum{}` |
+| ~ | `\textasciitilde{}` |
+
+Ein ungeschütztes `%` leitet einen Kommentar ein; der Rest der Zeile wird ignoriert. Für URLs `\url{https://example.com}` verwenden. Für technische Größen bietet sich `siunitx` an, beispielsweise `\SI{24}{\volt}`.
+
+</details>
+
+### PDF, Layout und Abbildungen
+
 | Problem | Lösung |
 | --- | --- |
-| `scrreprt.cls not found` | KOMA-Script installieren (`koma-script` in MiKTeX). |
-| `latexmk` oder Perl fehlt | Das Standardrezept mit pdfLaTeX und Biber verwenden. |
-| Literaturverzeichnis ist leer | Echte Quellen in `bibliography.bib` eintragen, zitieren und mit Biber kompilieren. |
-| Verweise zeigen `??` | Erneut vollständig kompilieren. |
-| Logos fehlen | Kein Fehler: Logos sind optional. Bei Bedarf die zulässigen PNG-Dateien in `img/` ablegen. |
-| MiKTeX-Paketserver nicht erreichbar | Ein durch die IT freigegebenes [lokales Paketrepository](https://miktex.org/howto/local-repository) verwenden. |
-| Paketdatenbank ist gesperrt | Andere MiKTeX-Prozesse und laufende Builds beenden, gegebenenfalls neu starten. |
+| Keine PDF vorhanden | Zuerst den Build-Status prüfen; die Ausgabe liegt unter `build/master.pdf`. Bei einem Fehler das Protokoll lesen. |
+| PDF zeigt einen alten Stand | Datei speichern, erfolgreichen Build abwarten, richtige PDF öffnen. Externe Viewer bei Bedarf schließen und erneut öffnen. |
+| `I can't write on file 'master.pdf'` | Prüfen, ob ein PDF-Viewer die Datei sperrt, das Ausgabeverzeichnis beschreibbar ist oder ein anderer Build läuft. |
+| Deckblatt zeigt noch Platzhalter | `metadata.local.tex` kontrollieren: Sie überschreibt `metadata.tex`. Den Dateinamen und Speicherort prüfen, insbesondere die Endung unter Windows. |
+| Logo fehlt | Logos sind optional. Freigegebene PNG-Dateien exakt als `img/company-logo.png` bzw. `img/university-logo.png` ablegen. |
+| `File 'img/…' not found` | Pfad relativ zum Projektordner, Dateiendung und Groß-/Kleinschreibung prüfen. |
+| `Unknown graphics extension .svg` / `.eps` | Für den Standardbuild mit pdfLaTeX vorzugsweise PDF, PNG oder JPEG verwenden. Vektorgrafiken bei Bedarf als PDF exportieren. |
+| Bild steht auf einer anderen Seite | Abbildungen und Tabellen sind normalerweise Gleitobjekte. `[htbp]` bietet LaTeX mehrere Platzierungsoptionen. Nicht jede Abbildung mit Gewalt an einer Stelle fixieren. |
+| Abbildung oder Tabelle ist zu breit | Grafik mit `width=\linewidth` oder kleiner skalieren; Tabellen z. B. über `tabularx` mit flexiblen Spalten setzen. |
+| Abbildungsverzeichnis / Tabellenverzeichnis leer | Nur beschriftete Abbildungen bzw. Tabellen (mit `\caption`) werden eingetragen. Erneut vollständig bauen. Nicht benötigte Verzeichnisse in `master.tex` auskommentieren. |
+| Abkürzungsverzeichnis leer oder Kürzel unbekannt | Abkürzungen innerhalb der `acronym`-Umgebung in `acronyms.tex` definieren; im Text z. B. `\ac{SPS}` verwenden. |
+| Ungewollte Sperrvermerk- oder KI-Seite | Schalter `\Sperrvermerkfalse` bzw. `\KIDokumentationfalse` in den Metadaten setzen, sofern dies den tatsächlichen Anforderungen entspricht. |
+| Warnung zu KOMA-Script und tocloft | In dieser Vorlage kann die Warnung auftreten; die Kompilierung wurde damit erfolgreich geprüft. Layout und Anforderungen vor der Abgabe kontrollieren. |
+| Leere Kapitel in der PDF | Absichtlicher Ausgangszustand. Inhalte in `content/` ergänzen oder nicht benötigte `\input`-Zeilen in `master.tex` auskommentieren. |
 
-Leere Kapitel und Verzeichnisse sind im Ausgangszustand beabsichtigt.
+### Hilfsdateien bereinigen
+
+Hilfsdateien aus früheren Builds können nach Änderungen an Paketen, Zitatstilen oder der Dokumentstruktur Probleme verursachen. Zuerst laufende Builds beenden und wichtige Protokolle sichern.
+
+In VS Code über die Befehlspalette **LaTeX Workshop: Clean up auxiliary files** ausführen. Anschließend wieder das vollständige Standardrezept starten.
+
+Wenn das nicht genügt, kannst du den ausschließlich für generierte Dateien vorgesehenen Ordner `build/` entfernen. **Nur** im Projektordner ausführen und vorher sicherstellen, dass darin keine eigenen Dateien gespeichert sind.
+
+Windows (PowerShell):
+
+```powershell
+Remove-Item -LiteralPath .\build -Recurse -Force
+New-Item -ItemType Directory -Force build | Out-Null
+```
+
+Linux/macOS:
+
+```bash
+rm -r -- ./build
+mkdir -p build
+```
+
+Der Löschbefehl ist nur nötig, wenn der Ordner existiert. `master.tex`, `metadata.local.tex`, `content/`, `img/` und `bibliography.bib` nicht löschen. Danach neu kompilieren.
+
+### Git und persönliche Daten
+
+| Problem | Lösung |
+| --- | --- |
+| `git` oder `code` wird nicht erkannt | Git bzw. VS Code installieren und das Terminal neu öffnen. Ohne Git funktioniert auch der ZIP-Download; ohne `code`-Befehl lässt sich der Ordner über das VS-Code-Menü öffnen. |
+| ZIP enthält keinen `.git`-Ordner | Normal: Ein ZIP-Download enthält keine Git-Historie. Für Versionsverwaltung ein eigenes, zugelassenes Repository verwenden. |
+| Persönliche Metadaten oder Logos tauchen in Git auf | `git status --short` und `git check-ignore -v metadata.local.tex img/company-logo.png img/university-logo.png` prüfen. Bereits versionierte Dateien werden durch `.gitignore` nicht nachträglich entfernt. |
+| Persönliche Datei wurde bereits committet | Nicht öffentlich pushen. Die lokale Datei kann mit `git rm --cached -- metadata.local.tex` aus dem nächsten Commit entfernt werden; sie bleibt aber in früheren Commits. Bei bereits veröffentlichten vertraulichen Daten unverzüglich die zuständige Stelle kontaktieren und die Historie nach den [GitHub-Hinweisen](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) bereinigen lassen. |
+
+**Achtung:** Auch eine private GitHub-Ablage ist nicht automatisch für betriebliche Inhalte freigegeben. Die `.gitignore` schützt nur die darin eingetragenen unversionierten Dateien, nicht deine gesamten Kapitel und Abbildungen. Vor jedem Commit die vorgemerkten Dateien kontrollieren.
+
+### Wenn das Problem weiterhin besteht
+
+Prüfe zunächst, ob sich die unveränderte Vorlage in einem separaten, frischen Projektordner kompilieren lässt. So kannst du zwischen einem Installationsproblem und einem Fehler im eigenen Dokument unterscheiden.
+
+Wenn du einen reproduzierbaren Fehler in der Vorlage vermutest, kannst du ein Issue im Repository eröffnen. Hilfreich sind:
+
+- Betriebssystem und TeX-Distribution inklusive Versionsangaben.
+- Verwendetes Build-Rezept und VS-Code-/LaTeX-Workshop-Version.
+- Erste konkrete Fehlermeldung sowie ein kurzer anonymisierter Ausschnitt des relevanten Protokolls.
+- Schritte, mit denen sich der Fehler in der neutralen Vorlage reproduzieren lässt.
+
+Keine vollständigen Arbeiten, persönlichen Metadaten, internen Firmenpfade oder vertraulichen Logs hochladen.
+
+Weiterführende Hilfe: [LaTeX Workshop – Kompilierung und Build-Rezepte](https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile) · [MiKTeX-Hilfe](https://miktex.org/faq) · [TeX Live](https://tug.org/texlive/) · [TeX Stack Exchange](https://tex.stackexchange.com/).
 
 ## Vor der Abgabe
 
