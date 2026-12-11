@@ -212,6 +212,9 @@ Wenn du noch keine Erfahrung mit LaTeX, Git oder Visual Studio Code hast, kann d
 
 ### Kopierfertiger Prompt für die Einrichtung
 
+<details>
+<summary><strong>KI-Prompt anzeigen und kopieren</strong></summary>
+
 ```text
 Du bist mein geduldiger technischer Tutor für LaTeX, Visual Studio Code
 und optional Git. Ich möchte die folgende inoffizielle DHBW-LaTeX-Vorlage
@@ -318,6 +321,8 @@ Beginne jetzt mit den Fragen zu meiner Ausgangssituation. Gib noch
 keine vollständige Installationsanleitung aus, bevor du meine
 Umgebung kennst.
 ```
+
+</details>
 
 > **Hinweis zum Einsatz von KI:** KI-generierte Anleitungen können fehlerhaft oder veraltet sein. Prüfe insbesondere Installationsbefehle und Paketnamen anhand der verlinkten Originaldokumentation. Verwende nur zulässige Dienste und teile keine vertraulichen Daten, keine persönlichen Metadaten und keine vollständigen betrieblichen Arbeiten. Die Nutzung von KI bei der wissenschaftlichen Arbeit ist von der technischen Einrichtung zu unterscheiden; beachte die geltenden Vorgaben deines Studiengangs, deiner Betreuung und deines Unternehmens zur Zulässigkeit und Dokumentation der tatsächlichen KI-Nutzung (siehe auch `ki_dokumentation.tex`).
 
