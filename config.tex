@@ -34,15 +34,14 @@
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{setspace}
-\usepackage{tocloft}
 
-\captionsetup[figure]{
+\captionsetup*[figure]{
     font=footnotesize,
     labelfont=bf,
     textfont=normalfont
 }
 
-\captionsetup[table]{
+\captionsetup*[table]{
     font=footnotesize,
     labelfont=bf,
     textfont=normalfont
@@ -173,6 +172,7 @@
 \newcommand{\initializeAppendix}{
 	\appendix
   \ihead{}
-  \cftaddtitleline{toc}{chapter}{Anhang}{}
+  \phantomsection
+  \addchaptertocentry{}{Anhang}
 }
 

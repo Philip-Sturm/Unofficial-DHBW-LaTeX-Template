@@ -5,15 +5,17 @@
 
 \begin{titlepage}
 \setlength{\parindent}{0pt}
+\setlength{\parfillskip}{0pt plus 1fil}
 
 % Optionale, zur Nutzung freigegebene Firmen- und Hochschullogos
 \vspace*{-2cm}
 
 \noindent
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
-    \IfFileExists{\imagedir/company-logo.png}{\includegraphics[height=1.2cm,width=5cm,keepaspectratio]{\imagedir/company-logo.png}}{\rule{0pt}{1.2cm}} &
+\makebox[\linewidth][s]{%
+    \IfFileExists{\imagedir/company-logo.png}{\includegraphics[height=1.2cm,width=5cm,keepaspectratio]{\imagedir/company-logo.png}}{\rule{0pt}{1.2cm}}%
+    \hfill
     \IfFileExists{\imagedir/university-logo.png}{\includegraphics[height=1.6cm,width=5cm,keepaspectratio]{\imagedir/university-logo.png}}{\rule{0pt}{1.6cm}}
-\end{tabular*}
+}\par
 
 \vspace{2.5cm}
 
@@ -33,7 +35,7 @@
     {\textsf{\large
     des Studiengangs \DerStudiengang\\[2mm]
     -- Studienrichtung \DieStudienrichtung{} --\\[2mm]
-    an der \DieHochschule{} \DerHochschulstandort
+    \DieHochschule{} \DerHochschulstandort
     }}
 
     \vspace{1.5cm}
@@ -48,28 +50,27 @@
 
     % Angaben bei Bedarf an die geltenden Vorgaben anpassen.
     \begin{minipage}{0.9\textwidth}
-        \begin{tabbing}
-            Abteilung/Ausbildungsfirma: \hspace{1.0cm}\=\kill
+        \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.46\linewidth}>{\raggedright\arraybackslash}X@{}}
 
             Bearbeitungszeitraum:
-            \> \DerBearbeitungszeitraum \\[3mm]
+            & \DerBearbeitungszeitraum \\[3mm]
 
             Abgabedatum:
-            \> \DasAbgabedatum \\[3mm]
+            & \DasAbgabedatum \\[3mm]
 
             Matrikelnummer, Kurs:
-            \> \DieMatrikelnummer, \DieKursbezeichnung \\[3mm]
+            & \DieMatrikelnummer, \DieKursbezeichnung \\[3mm]
 
             Abteilung/Ausbildungsfirma:
-            \> \DerNameDerAbteilung, \DerNameDerFirma \\[3mm]
+            & \DerNameDerAbteilung, \DerNameDerFirma \\[3mm]
 
             Betreuer der Ausbildungsfirma:
-            \> \DerFirmenBetreuer \\[8mm]
+            & \DerFirmenBetreuer \\[8mm]
 
             Unterschrift Betreuer:
-            \> \rule{7cm}{0.4pt}
+            & \rule{\linewidth}{0.4pt}
 
-        \end{tabbing}
+        \end{tabularx}
     \end{minipage}
 
 \end{center}

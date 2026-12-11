@@ -481,7 +481,7 @@ Ein ungeschütztes `%` leitet einen Kommentar ein; der Rest der Zeile wird ignor
 | Abbildungsverzeichnis / Tabellenverzeichnis leer | Nur beschriftete Abbildungen bzw. Tabellen (mit `\caption`) werden eingetragen. Erneut vollständig bauen. Nicht benötigte Verzeichnisse in `master.tex` auskommentieren. |
 | Abkürzungsverzeichnis leer oder Kürzel unbekannt | Abkürzungen innerhalb der `acronym`-Umgebung in `acronyms.tex` definieren; im Text z. B. `\ac{SPS}` verwenden. |
 | Ungewollte Sperrvermerk- oder KI-Seite | Schalter `\Sperrvermerkfalse` bzw. `\KIDokumentationfalse` in den Metadaten setzen, sofern dies den tatsächlichen Anforderungen entspricht. |
-| Warnung zu KOMA-Script und tocloft | In dieser Vorlage kann die Warnung auftreten; die Kompilierung wurde damit erfolgreich geprüft. Layout und Anforderungen vor der Abgabe kontrollieren. |
+| Warnung zu KOMA-Script und tocloft | Die aktuelle Vorlage verwendet die KOMA-Script-eigenen Verzeichnisse ohne `tocloft`. Falls die Meldung erscheint, prüfe, ob du eine ältere Version verwendest oder das Paket selbst eingebunden hast. |
 | Leere Kapitel in der PDF | Absichtlicher Ausgangszustand. Inhalte in `content/` ergänzen oder nicht benötigte `\input`-Zeilen in `master.tex` auskommentieren. |
 
 ### Hilfsdateien bereinigen
