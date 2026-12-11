@@ -51,4 +51,8 @@ Die folgenden Git-Blob-Hashes entsprechen den lokal getesteten korrigierten Date
 | titlepage.tex | bb85bbf44b01d38272e7650634ab457be05ad6b5 |
 | ewerkl.tex | 7cbbeca157cf808be1eb26fe5028d0bacc4a588d |
 
-Offen: abschließender Windows/MiKTeX-Build nach den Korrekturen, manuelle Release-Freigabe. macOS und Overleaf weiterhin nicht getestet.
+## Finaler Windows/MiKTeX-Regressionsbuild (Nutzerbestätigung)
+
+Am 11.12.2026 bestätigte der Maintainer den erfolgreichen Build des korrigierten Quellstands `23dcf3c14bc84de712a42c9fb9467d39e6086ad6` unter Windows. Als einzige verbleibende Meldung wurde die leere Bibliografie genannt. Das ist bei einer neutralen Vorlage ohne zitierte Quellen erwartungsgemäß und kein fataler Fehler. Die zuvor gemeldeten Layout- und Paketwarnungen wurden nicht mehr beobachtet.
+
+Die abschließenden Linux- und Windows-Funktionstests sind damit bestanden. Offen sind die manuelle Veröffentlichung, die Kontrolle der administrativen GitHub-Einstellungen sowie die Prüfung des öffentlichen Downloads nach Freigabe. macOS und Overleaf wurden weiterhin nicht getestet.

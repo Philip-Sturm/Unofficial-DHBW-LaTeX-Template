@@ -18,6 +18,6 @@
 - KOMA-Script-eigene Inhalts-, Abbildungs- und Tabellenverzeichnisse statt tocloft; Anhangseintrag angepasst.
 - Flexibler Metadatenblock auf dem Deckblatt, sprachneutrale Hochschulzeile und korrigierte Unterschriftsbereiche.
 - Unbenutzte Caption-Optionen für Abbildungen und Tabellen erzeugen keine Warnung mehr; die Warnung bei leerer Bibliografie bleibt erhalten.
-- Windows- und Linux-Funktionstests abgeschlossen; finaler Windows-Regressionsbuild noch offen.
+- Windows- und Linux-Funktionstests einschließlich finalem Windows-Regressionsbuild abgeschlossen.
 
 Die Veröffentlichung erfolgt nach abschließender manueller Freigabe.

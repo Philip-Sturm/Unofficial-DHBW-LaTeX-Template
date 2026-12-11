@@ -13,7 +13,7 @@ Erste eigenständige Veröffentlichung einer studentisch weiterentwickelten LaTe
 
 ## Kompatibilität
 
-Linux/TeX Live und Windows/MiKTeX wurden im Rahmen der Abnahme getestet. Einzelheiten und der Stand der abschließenden Prüfungen sind in QA.md dokumentiert. macOS und Overleaf wurden nicht getestet. Maßgeblich bleiben die aktuellen Anforderungen des eigenen Studiengangs.
+Linux/TeX Live und Windows/MiKTeX wurden im Rahmen der Abnahme einschließlich der finalen Layoutkorrekturen erfolgreich getestet. Bei der neutralen Vorlage bleibt erwartungsgemäß eine Warnung zum leeren Literaturverzeichnis. Einzelheiten stehen in QA.md. macOS und Overleaf wurden nicht getestet. Maßgeblich bleiben die aktuellen Anforderungen des eigenen Studiengangs.
 
 ## Einstieg
 

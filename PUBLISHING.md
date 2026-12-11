@@ -15,7 +15,8 @@ Dieses Repository ist die separate, aus der bereinigten Vorlage erzeugte Veröff
 - [x] Neutralen Build der geprüften Quelldateien und Beispiel-PDF technisch geprüft (siehe [QA.md](QA.md)).
 - [x] Windows/MiKTeX-Funktionstests des bisherigen Quellstands (Standard, Offline, Metadaten, Literaturverwaltung und Gitignore).
 - [x] Finale Layoutkorrekturen unter Linux erneut geprüft; Details in [QA.md](QA.md).
-- [ ] Abschließender Windows/MiKTeX-Regressionsbuild und gemeinsame Freigabe der aktualisierten Beispiel-PDF.
+- [x] Abschließender Windows/MiKTeX-Regressionsbuild laut Nutzerbestätigung bestanden; nur erwartete Warnung bei leerer Bibliografie.
+- [ ] Finale Freigabe der Veröffentlichung durch den Maintainer.
 - [x] Saubere Veröffentlichungskopie, Platzhalter und logo-freier Dateistand geprüft.
 - [ ] Tags und Repository-Einstellungen vor Public in der GitHub-Oberfläche kontrollieren.
 - [ ] Repository als Template markieren und Beschreibung kontrollieren.
